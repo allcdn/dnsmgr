@@ -21,6 +21,7 @@
 - 定时解析切换
 - Cloudflare 优选 IP 自动更新
 - SSL 证书申请与自动部署
+- MySQL / SQLite 数据库支持
 - 邮件、微信公众号、Telegram、钉钉、飞书、企业微信等通知渠道
 - 提供 MCP 接口，可通过 AI Agent 管理域名解析、容灾切换、SSL 证书等功能
 
@@ -81,14 +82,14 @@
 
 ## 支持的部分 DNS 平台
 
-阿里云、腾讯云、华为云、百度云、西部数码、火山引擎、DNSLA、Cloudflare、AWS Route 53、NameSilo、HE DNS、PowerDNS、Spaceship、Technitium、青云、京东云、宝塔 DNS、GoEdge、dynv6 等。
+阿里云、腾讯云、华为云、百度云、西部数码、火山引擎、DNSLA、Cloudflare、AWS Route 53、NameSilo、Dynadot、HE DNS、PowerDNS、Spaceship、Technitium、青云、京东云、宝塔 DNS、GoEdge、dynv6 等。
 
 具体可用功能取决于对应服务商 API、账户版本和驱动实现。
 
 ## 环境要求
 
 - PHP `8.2+`，生产环境已验证 PHP `8.5`
-- MySQL `5.6+`
+- MySQL `5.6+` 或 SQLite（二选一）
 - 必需的 PHP 扩展：
   - `curl`
   - `fileinfo`
@@ -97,12 +98,16 @@
   - `mbstring`
   - `openssl`
   - `pdo`
-  - `pdo_mysql`
   - `sockets`
   - `zip`
   - `ssh2`
+- 按数据库类型启用对应扩展：
+  - `pdo_mysql`（使用 MySQL 时必需）
+  - `pdo_sqlite`（使用 SQLite 时必需）
 - 可选扩展：
   - `swoole`：用于 CF 优选 IP 任务并发执行；未安装时自动串行执行
+
+> SQLite 模式下不支持容灾切换任务。
 
 ## 源码部署
 
